@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Welcome Section -->
+<div class="row mt-4">
+    <div class="col-12">
+        <p class="welcome-text">👋 Welcome, {{ session['username'] }}!</p>
+        <p class="text-muted">Track and manage your expenses smartly!</p>
+    </div>
+</div>
+
+<!-- Stat Cards -->
+<div class="row mt-3">
+    <div class="col-md-4 mb-3">
+        <div class="stat-card">
+            <p>💰 Total Expenses</p>
+            <h2>₹{{ total }}</h2>
+            <p>All time spending</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="stat-card">
+            <p>📅 This Month</p>
+            <h2>₹{{ monthly }}</h2>
+            <p>Current month spending</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="stat-card">
+            <p>📊 Total Entries</p>
+            <h2>{{ count }}</h2>
+            <p>Expenses recorded</p>
+        </div>
+    </div>
+</div>
+
+<!-- Action Buttons -->
+<div class="row mt-4">
+    <div class="col-md-6 mb-3">
+        <a href="/add" class="btn btn-primary w-100 py-3 fs-5">
+            ➕ Add New Expense
+        </a>
+    </div>
+    <div class="col-md-6 mb-3">
+        <a href="/view" class="btn btn-outline-primary w-100 py-3 fs-5">
+            📋 View All Expenses
+        </a>
+    </div>
+</div>
+
+<!-- Charts Section -->
+{% if pie_chart %}
+<div class="row mt-4">
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="text-center mb-3">🥧 Spending by Category</h5>
+                {{ pie_chart | safe }}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="text-center mb-3">📈 Monthly Spending</h5>
+                {{ bar_chart | safe }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Smart Analysis -->
+<div class="row mt-2">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h5>💡 Smart Analysis</h5>
+                <p>🏆 Your biggest expense category is <strong>{{ top_category }}</strong></p>
+                <p>💰 You have spent <strong>₹{{ total }}</strong> in total!</p>
+                {% if monthly > 5000 %}
+                <div class="alert alert-danger">
+                    ⚠️ You have spent more than ₹5000 this month! Control your expenses!
+                </div>
+                {% else %}
+                <div class="alert alert-success">
+                    ✅ Great job! You are within budget this month!
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card text-center py-5">
+            <div class="card-body">
+                <h4 class="text-muted">No expenses yet!</h4>
+                <p class="text-muted">Add your first expense to see analytics!</p>
+                <a href="/add" class="btn btn-primary mt-2">➕ Add First Expense</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Footer -->
+<div class="footer">
+    <p>💰 Expense Tracker — Made with ❤️ by Srujana</p>
+</div>
+
+{% endblock %}

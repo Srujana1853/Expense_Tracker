@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow mt-4">
+            <div class="card-body">
+                <h3 class="text-center mb-4">➕ Add New Expense</h3>
+                <form method="POST" action="/add">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">📂 Category</label>
+                        <select name="category" class="form-control" required>
+                            <option value="">Select Category</option>
+                            {% for cat in categories %}
+                            <option value="{{ cat['category_name'] }}">
+                                {{ cat['category_name'] }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">💰 Amount (₹)</label>
+                        <input type="number" name="amount" class="form-control"
+                        placeholder="Enter amount" step="0.01" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">📝 Description</label>
+                        <input type="text" name="description" class="form-control"
+                        placeholder="What did you spend on?">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">📅 Date</label>
+                        <input type="date" name="date" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2">
+                        Add Expense ➕
+                    </button>
+                </form>
+                <div class="text-center mt-3">
+                    <a href="/dashboard" class="text-primary">← Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
